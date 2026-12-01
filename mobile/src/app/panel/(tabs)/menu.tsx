@@ -7,6 +7,7 @@ import { View } from 'react-native';
 import { useAppLock } from '@/components/AppLock';
 import { useUnreadCount } from '@/components/nav';
 import { Avatar, Badge, Card, confirm, ListItem, Notice, Screen, Section, SwitchField, T, type IconName } from '@/components/ui';
+import { canRateApp, rateApp, shareApp } from '@/lib/appActions';
 import { useAuth, useStaff, type Permission } from '@/lib/auth';
 import { space } from '@/theme';
 import { ROLE_LABEL } from '@shared/constants';
@@ -94,6 +95,13 @@ export default function PanelMenu() {
           )}
         </Card>
       </Section>
+      <Section title="Uygulama">
+        <Card padded={false}>
+          {canRateApp ? <ListItem icon="star" title="Uygulamayı değerlendir" subtitle="Google Play'de puan ver" onPress={() => void rateApp()} /> : null}
+          <ListItem icon="share-2" title="Uygulamayı paylaş" subtitle="Bağlantıyı danışanlarına gönder" last onPress={() => void shareApp()} />
+        </Card>
+      </Section>
+
       <Card padded={false}>
         <ListItem
           title="Çıkış yap"

@@ -12,6 +12,7 @@ import { MEETING_TYPE_LABEL, TIME_ZONE } from '@shared/constants';
 import { minutesOf, timeOf } from '@shared/time';
 import { Badge, Button, Card, confirm, Empty, ErrorView, Icon, Loading, Notice, Screen, Section, T, useToast, type IconName } from '@/components/ui';
 import { api, errorMessage } from '@/lib/api';
+import { useConfirmExitOnBack } from '@/lib/appActions';
 import { useStaff } from '@/lib/auth';
 import { formatDayStr, formatPhone, relativeTime } from '@/lib/format';
 import { useApiMutation, useApiQuery } from '@/lib/query';
@@ -24,6 +25,7 @@ import { WeeklyChart } from '@/features/dashboard/WeeklyChart';
 import type { Agenda, DashboardStats, Weekly } from '@/features/dashboard/types';
 
 export default function DashboardScreen() {
+  useConfirmExitOnBack();
   const { user, can } = useStaff();
   const toast = useToast();
   const canWrite = can('appointments:write');

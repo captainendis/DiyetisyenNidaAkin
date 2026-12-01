@@ -9,6 +9,7 @@ import { router } from 'expo-router';
 import { View } from 'react-native';
 import { Avatar, Card, ListItem, Screen, Section, SwitchField, T, confirm, useToast, type IconName } from '@/components/ui';
 import { useAppLock } from '@/components/AppLock';
+import { canRateApp, rateApp, shareApp } from '@/lib/appActions';
 import { useAuth, useClient } from '@/lib/auth';
 import { space } from '@/theme';
 
@@ -66,6 +67,13 @@ export default function MoreTab() {
             disabled={!lock.available}
             onChange={(v) => void onLock(v)}
           />
+        </Card>
+      </Section>
+
+      <Section title="Uygulama">
+        <Card padded={false}>
+          {canRateApp ? <ListItem icon="star" title="Uygulamayı değerlendir" subtitle="Google Play'de puan ver" onPress={() => void rateApp()} /> : null}
+          <ListItem icon="share-2" title="Uygulamayı paylaş" subtitle="Bağlantıyı yakınlarına gönder" last onPress={() => void shareApp()} />
         </Card>
       </Section>
 

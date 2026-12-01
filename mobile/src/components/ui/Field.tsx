@@ -42,8 +42,9 @@ export interface TextFieldProps extends Omit<TextInputProps, 'onChange' | 'value
   rows?: number;
 }
 
-export function TextField({ label, value, onChange, error, help, required, icon, rows, style, ...rest }: TextFieldProps) {
+export function TextField({ label, value, onChange, error, help, required, icon, rows, style, secureTextEntry, ...rest }: TextFieldProps) {
   const [focus, setFocus] = useState(false);
+  const [reveal, setReveal] = useState(false);
   const multiline = !!rows && rows > 1;
   return (
     <View style={styles.field}>
@@ -62,7 +63,18 @@ export function TextField({ label, value, onChange, error, help, required, icon,
           accessibilityLabel={label}
           style={[styles.textInput, multiline && { minHeight: rows! * 22, paddingTop: 12 }, style]}
           {...rest}
+          secureTextEntry={secureTextEntry && !reveal}
         />
+        {secureTextEntry ? (
+          <Pressable
+            onPress={() => setReveal((r) => !r)}
+            hitSlop={14}
+            accessibilityRole="button"
+            accessibilityLabel={reveal ? 'Şifreyi gizle' : 'Şifreyi göster'}
+          >
+            <Icon name={reveal ? 'eye-off' : 'eye'} size={18} color={colors.muted} />
+          </Pressable>
+        ) : null}
       </View>
       <FieldError error={error} help={help} />
     </View>

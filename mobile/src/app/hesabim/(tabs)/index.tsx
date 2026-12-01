@@ -14,6 +14,7 @@ import { PlanTimeline } from '@/features/portal/PlanTimeline';
 import { usePlanPdf } from '@/features/portal/usePlanPdf';
 import { PK, kg, openBooking } from '@/features/portal/util';
 import { portalApi } from '@/lib/api';
+import { useConfirmExitOnBack } from '@/lib/appActions';
 import { useClient } from '@/lib/auth';
 import { formatDate, formatDateLong, formatDayStr, formatTime } from '@/lib/format';
 import { useApiQuery } from '@/lib/query';
@@ -48,6 +49,7 @@ function NextClass({ data, large }: { data: PortalOverview; large: boolean }) {
 }
 
 export default function ClientHome() {
+  useConfirmExitOnBack();
   const me = useClient();
   const q = useApiQuery(PK.overview, () => portalApi.get<PortalOverview>('/overview'));
   const planId = q.data?.latestPlan?.id;
